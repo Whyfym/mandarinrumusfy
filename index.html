@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mandarinfy · Peta Rumus Mandarin HSK 2</title>
+<title>Mandarinfy · Susunan Lengkap Grammar HSK 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@
       radial-gradient(circle at 15% 0%, #F8F4E9 0%, var(--paper) 55%, var(--paper-alt) 100%);
     color:var(--ink);
     font-family:'Inter', sans-serif;
-    line-height:1.5;
+    line-height:1.62;
     -webkit-font-smoothing:antialiased;
   }
 
@@ -89,6 +89,23 @@
     border:1px solid rgba(193,68,14,0.25);
   }
   .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--seal);}
+
+  .brand{
+    display:inline-flex; align-items:center; gap:9px;
+    margin-bottom:16px;
+  }
+  .brand-mark{
+    width:34px; height:34px; border-radius:10px;
+    background:var(--seal); color:#fff;
+    font-family:'Noto Serif SC', serif; font-weight:900; font-size:17px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 14px -8px rgba(193,68,14,0.55);
+  }
+  .brand-name{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700; font-size:16px; letter-spacing:-.01em;
+    color:var(--ink);
+  }
 
   h1.title{
     font-size:clamp(30px, 5vw, 52px);
@@ -204,14 +221,20 @@
   details[open] > .station-head .chev{transform:rotate(180deg);}
   details[open] > .station-head{border-bottom:1px solid var(--line);}
 
-  .station-body{padding:20px; display:flex; flex-direction:column; gap:16px;}
+  .station-body{padding:22px 24px 26px; display:flex; flex-direction:column; gap:20px;}
 
   /* item card */
   .item{
     border:1px solid var(--line);
-    border-radius:12px;
+    border-radius:14px;
     background:#fff;
-    padding:16px 18px;
+    padding:19px 21px;
+    transition:box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+  }
+  .item:hover{
+    box-shadow:0 14px 26px -20px rgba(35,44,54,0.45);
+    transform:translateY(-1px);
+    border-color:#CBBE9C;
   }
   .item-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; flex-wrap:wrap;}
   .bab-tag{
@@ -228,12 +251,12 @@
     margin:2px 0 10px;
     line-height:1.55;
   }
-  .arti{font-size:14.5px; margin:0 0 10px;}
+  .arti{font-size:15px; line-height:1.6; margin:0 0 11px;}
   .arti b{color:var(--ink);}
-  .note{font-size:13px; color:var(--ink-soft); margin:0 0 10px; padding-left:12px; border-left:2px solid var(--line);}
-  .examples{display:flex; flex-direction:column; gap:6px;}
+  .note{font-size:13.5px; line-height:1.6; color:var(--ink-soft); margin:0 0 12px; padding-left:13px; border-left:2px solid var(--line);}
+  .examples{display:flex; flex-direction:column; gap:8px;}
   .ex{
-    display:flex; gap:10px; align-items:baseline; font-size:14px;
+    display:flex; gap:10px; align-items:baseline; font-size:14.5px;
     flex-wrap:wrap;
   }
   .ex .cn{font-family:'Noto Serif SC',serif; font-weight:600; white-space:nowrap;}
@@ -244,9 +267,10 @@
   .tbl-wrap{overflow-x:auto;}
   table.gram{border-collapse:collapse; width:100%; font-size:13.5px;}
   table.gram th, table.gram td{
-    text-align:left; padding:8px 12px; border-bottom:1px solid var(--line);
-    vertical-align:top;
+    text-align:left; padding:10px 14px; border-bottom:1px solid var(--line);
+    vertical-align:top; line-height:1.55;
   }
+  table.gram tbody tr:nth-child(even){background:rgba(0,0,0,0.016);}
   table.gram th{
     font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase;
     letter-spacing:.06em; color:var(--ink-faint); font-weight:700;
@@ -296,24 +320,50 @@
   }
   .cheat h3{margin:0 0 6px; font-size:20px;}
   .cheat p.lead{color:#B8C0CB; font-size:13.5px; margin:0 0 20px;}
-  .cheat-formula{
-    font-family:'JetBrains Mono',monospace;
-    font-size:clamp(11px,2vw,15px);
-    line-height:2.1;
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.12);
-    border-radius:12px;
-    padding:16px 18px;
-    display:inline-block;
-    max-width:100%;
-    overflow-x:auto;
-    text-align:left;
-    color:#F0E9D6;
+  .formula-flow{
+    display:flex; flex-wrap:wrap;
+    align-items:stretch; justify-content:center;
+    gap:12px;
+    margin:22px auto 6px;
+    max-width:1050px;
   }
-  .cheat-formula .k1{color:#E8956B;}
-  .cheat-formula .k2{color:#8FD6B0;}
-  .cheat-formula .k3{color:#9FB4E8;}
-  .cheat-formula .k4{color:#F0C87A;}
+  .fchip{
+    flex:1 1 175px; max-width:230px;
+    background:rgba(255,255,255,0.055);
+    border:1px solid rgba(255,255,255,0.13);
+    border-left:4px solid var(--fc, #999);
+    border-radius:14px;
+    padding:15px 17px 16px;
+    text-align:left;
+    position:relative;
+  }
+  .fchip[data-opt="1"]{border-style:dashed; border-left-style:solid;}
+  .fchip .ftag{
+    position:absolute; top:10px; right:11px;
+    font-size:8.5px; text-transform:uppercase; letter-spacing:.07em;
+    color:#9CA5B2; font-family:'JetBrains Mono',monospace;
+    border:1px dashed rgba(255,255,255,0.28); border-radius:999px; padding:2px 7px;
+  }
+  .fchip .flabel{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700;
+    color:var(--fc, #F0C87A); text-transform:uppercase; letter-spacing:.05em;
+    margin:0 40px 8px 0;
+  }
+  .fchip .fcontent{
+    font-family:'Noto Serif SC',serif; font-size:14.5px; line-height:1.65; color:#F0E9D6;
+  }
+  .fplus{
+    align-self:center; color:#6B7480; font-weight:700; font-size:17px;
+    font-family:'JetBrains Mono',monospace; padding:0 1px;
+  }
+  .cheat-note{
+    margin-top:18px; font-size:12px; color:#8A93A0;
+    font-family:'JetBrains Mono',monospace;
+  }
+  @media (max-width:600px){
+    .fplus{display:none;}
+    .fchip{flex:1 1 100%; max-width:none;}
+  }
 
   footer.credit{
     text-align:center; font-size:12px; color:var(--ink-faint);
@@ -336,9 +386,13 @@
 <body>
 
 <header class="top">
-  <span class="eyebrow"><span class="dot"></span> Rangkuman Rumus · HSK 2</span>
-  <h1 class="title">Mandarinfy<br><span class="zh-big">S</span> + <span class="zh-big">V</span> + <span class="zh-big">O</span> — Peta Rumus Mandarin</h1>
-  <p class="subtitle">Satu kalimat Mandarin itu seperti pohon: batangnya cuma Subjek–Predikat(Kata Kerja)–Objek, tapi di sepanjang batang itu ada tempat-tempat untuk menyisipkan cabang &mdash; kata bantu, pelengkap, partikel, sampai klausa pengandaian.</p>
+  <div class="brand">
+    <span class="brand-mark">字</span>
+    <span class="brand-name">Mandarinfy</span>
+  </div>
+  <span class="eyebrow"><span class="dot"></span> Susunan Lengkap Grammar HSK 2</span>
+  <h1 class="title">句子地图<br><span class="zh-big">S</span> + <span class="zh-big">V</span> + <span class="zh-big">O</span> — Peta Rumus Kalimat Mandarin</h1>
+  <p class="subtitle">Satu kalimat Mandarin itu seperti pohon: batangnya cuma Subjek–Predikat(Kata Kerja)–Objek, tapi di sepanjang batang itu ada tempat-tempat untuk menyisipkan cabang &mdash; mulai dari fondasi dasar, kata waktu &amp; tempat, kata bantu, pelengkap, partikel, sampai klausa pengandaian.</p>
   <p class="subtitle2">Klik setiap stasiun di bawah, atau gulir ke bawah &nbsp;→</p>
 </header>
 
@@ -416,16 +470,14 @@
   </div>
 
   <div class="cheat">
-    <h3>Rumus rangkuman &mdash; satu baris</h3>
-    <p class="lead">Kalau semua cabang dipasang sekaligus (jarang terjadi bersamaan semua, tapi begini urutannya):</p>
-    <div class="cheat-formula">
-      [<span class="k1">Klausa: 如果/虽然/为了/当...的时候</span>] ，<br>
-      S + [<span class="k2">把+O</span>] + [<span class="k3">才/就要/要/应该/得/只好/正在/一边/адj+地</span>] + <b>V</b> + [<span class="k4">了/过/得+adj/好·完·上·下·到/来·去/durasi/次数/极了</span>] + O + [<span class="k1">了/吗/吧/呢</span>] ？
-    </div>
+    <h3>Rumus Rangkuman &mdash; Susunan Lengkap</h3>
+    <p class="lead">Kalau semua slot dipasang berurutan (jarang semuanya dipakai sekaligus, tapi begini urutan bacanya dari kiri ke kanan):</p>
+    <div id="formula-flow" class="formula-flow"></div>
+    <p class="cheat-note">kotak bertanda &ldquo;opsional&rdquo; boleh dilewati kalau memang tidak diperlukan</p>
   </div>
 </div>
 
-<footer class="credit">disusun dari catatan HSK 2 (BAB 1–15) · klik setiap stasiun untuk membuka cabangnya</footer>
+<footer class="credit">Mandarinfy · peta grammar dari fondasi dasar sampai HSK 2 · klik tiap stasiun untuk membuka cabangnya</footer>
 
 <script>
 const DATA = [
@@ -481,13 +533,42 @@ const DATA = [
         contoh:[
           {cn:'我这儿有很多书。', id:'Di tempatku ada banyak buku.'},
           {cn:'老师那儿没有人。', id:'Di tempat guru tidak ada orang.'}
+        ]},
+      {type:'card', bab:'HSK 1 · dasar', rumus:'kata tanya sebagai subjek: 谁 / 什么', arti:'Menggantikan posisi subjek untuk bertanya "siapa" atau "apa".',
+        contoh:[
+          {cn:'谁是老师？', id:'Siapa yang jadi guru?'},
+          {cn:'什么最好吃？', id:'Apa yang paling enak?'}
         ]}
     ]
   },
   {
     id:'sec-2', color:'jade', num:2, zh:'状语', label:'Sebelum Kata Kerja',
-    sub:'Slot di antara Subjek dan Kata Kerja — waktu, kepastian, kata bantu, cara',
+    sub:'Slot di antara Subjek dan Kata Kerja — waktu, tempat, negasi, kepastian, kata bantu, cara',
     items:[
+      {type:'card', bab:'HSK 1 · dasar', rumus:'S + kata waktu + V   (atau: kata waktu + S + V di awal kalimat)',
+        arti:'Kata waktu (kapan) selalu diletakkan sebelum kata kerja — boleh setelah subjek, boleh juga paling depan kalimat.',
+        note:'Kata waktu umum: 现在(sekarang), 今天/明天/昨天(hari ini/besok/kemarin), 早上/中午/晚上(pagi/siang/malam), 星期几(hari apa). Cara sebut jam: 点(jam), 分(menit), 刻(15 menit), 半(setengah).',
+        contoh:[
+          {cn:'我明天去学校。', id:'Aku besok pergi ke sekolah.'},
+          {cn:'现在几点？三点半。', id:'Sekarang jam berapa? Jam tiga setengah.'},
+          {cn:'今天他很忙。', id:'Hari ini dia sangat sibuk.'}
+        ]},
+      {type:'card', bab:'HSK 1 · dasar', rumus:'S + 在 + tempat + V',
+        arti:'Kata tempat (di mana suatu tindakan terjadi) diletakkan sebelum kata kerja, dengan kata depan 在.',
+        note:'Preposisi lokasi setelah kata benda: 上面(atas)/下面(bawah)/里面(dalam)/外面(luar)/旁边(samping)/前面(depan)/后面(belakang)/附近(sekitar)/中间(tengah). Pola dari-ke: 从...到....',
+        contoh:[
+          {cn:'我在家吃饭。', id:'Aku makan di rumah.'},
+          {cn:'书在桌子上面。', id:'Buku ada di atas meja.'},
+          {cn:'我从家到学校要半个小时。', id:'Dari rumah ke sekolah butuh setengah jam.'}
+        ]},
+      {type:'card', bab:'HSK 1 · dasar', rumus:'不 + V/adj   atau   没(有) + V',
+        arti:'不 untuk kebiasaan, sifat, atau rencana (sekarang/masa depan). 没(有) untuk sesuatu yang belum/tidak terjadi (masa lalu).',
+        note:'不 tidak dipakai untuk hal lampau yang sudah selesai — wajib pakai 没(有), dan 了 ikut hilang saat kalimat dinegasikan dengan 没.',
+        contoh:[
+          {cn:'我不喜欢咖啡。', id:'Aku tidak suka kopi.'},
+          {cn:'他不去学校。', id:'Dia tidak pergi ke sekolah (kebiasaan/rencana).'},
+          {cn:'我没去学校。', id:'Aku tidak (jadi) pergi ke sekolah (kemarin/tadi).'}
+        ]},
       {type:'spectrum', title:'Tingkat kedekatan waktu akan terjadi', bab:'BAB 2 · 11',
         note:'Pola dasar: S + (要/快/快要/就要) + V/adj + 了 — semakin ke kanan, semakin dekat & mendesak waktunya.',
         steps:[
@@ -529,6 +610,20 @@ const DATA = [
     id:'sec-3', color:'metal', num:3, zh:'谓语V', label:'Kata Kerja (V) Inti',
     sub:'Jenis dan perilaku khusus kata kerja sebagai jantung kalimat',
     items:[
+      {type:'card', bab:'HSK 1 · dasar', rumus:'S + 是 + O', arti:'Menyatakan identitas/jenis sesuatu (adalah).',
+        note:'Negatif: S + 不是 + O. 是 TIDAK dipakai di depan kata sifat — lihat item kata sifat di bawah.',
+        contoh:[{cn:'我是学生。', id:'Aku adalah siswa.'},{cn:'他不是老师。', id:'Dia bukan guru.'}]},
+      {type:'card', bab:'HSK 1 · dasar', rumus:'S + 有 + O   atau   tempat + 有 + O',
+        arti:'Menyatakan kepemilikan (punya) atau keberadaan sesuatu di suatu tempat (ada).',
+        note:'Negatif selalu 没有, tidak pernah 不有.',
+        contoh:[{cn:'我有一本书。', id:'Aku punya sebuah buku.'},{cn:'桌子上有一本书。', id:'Di atas meja ada sebuah buku.'}]},
+      {type:'card', bab:'HSK 1 · dasar', rumus:'S + (很) + kata sifat', arti:'Kata sifat langsung jadi predikat, TANPA 是.',
+        note:'很 di sini wajib secara gramatikal walau tidak selalu berarti "sangat" — fungsinya menghubungkan subjek dengan sifatnya. Negatif: S+不+adj.',
+        contoh:[{cn:'我很高兴。', id:'Aku senang.'},{cn:'这个菜很好吃。', id:'Masakan ini enak.'},{cn:'他不高。', id:'Dia tidak tinggi.'}]},
+      {type:'card', bab:'HSK 1 · dasar', rumus:'S + 想 / 要 / 会 / 能 / 可以 + V',
+        arti:'Modal dasar sebelum kata kerja: 想(ingin), 要(mau/akan), 会(bisa krn belajar/akan terjadi), 能(mampu/boleh krn kondisi), 可以(boleh).',
+        note:'Perbandingan lebih lengkap ada di tabel Kata Bantu Modal pada bagian Sebelum Kata Kerja.',
+        contoh:[{cn:'我想喝水。', id:'Aku ingin minum air.'},{cn:'我会说汉语。', id:'Aku bisa bicara Mandarin.'}]},
       {type:'table', title:'Kata kerja pemberian: 给 / 送 / 发 / 寄', bab:'BAB 1',
         headers:['Kata','Fokus','Pola'],
         rows:[
@@ -604,6 +699,18 @@ const DATA = [
           {cn:'我看电视看了两个小时。', id:'Aku nonton TV selama 2 jam.'},
           {cn:'我做作业做了三个小时了。', id:'Aku sudah mengerjakan PR selama 3 jam (dan masih berlanjut).'}
         ]},
+      {type:'table', title:'Satuan durasi (kosakata "berapa lama")', bab:'HSK 1 · dasar',
+        headers:['Satuan','Arti','Contoh'],
+        rows:[
+          ['一会儿','sebentar','等一会儿 (tunggu sebentar)'],
+          ['分钟','menit','五分钟 (5 menit)'],
+          ['刻钟 / 刻','15 menit','一刻钟 (15 menit)'],
+          ['小时 / 钟头','jam','两个小时 (2 jam)'],
+          ['天','hari','三天 (3 hari)'],
+          ['星期 / 周','minggu','两个星期 (2 minggu)'],
+          ['月','bulan','半个月 (setengah bulan)'],
+          ['年','tahun','一年 (1 tahun)']
+        ]},
       {type:'card', bab:'BAB 4 · 13', rumus:'V + 了 + angka + 次 / 遍', arti:'Menyatakan frekuensi (berapa kali).',
         note:'次 = fokus jumlah berapa kali (tak peduli selesai/tidak). 遍 = fokus proses lengkap dari awal sampai akhir.',
         contoh:[{cn:'请再说一遍。', id:'Tolong ulangi sekali lagi (dari awal-akhir).'},{cn:'我们见过一次面。', id:'Kami pernah bertemu satu kali.'}]},
@@ -626,6 +733,28 @@ const DATA = [
     sub:'Apa yang dikenai tindakan, atau info tambahan setelah kata kerja',
     items:[
       {type:'card', bab:'umum', rumus:'kata benda biasa', arti:'Benda/hal yang dikenai tindakan.', contoh:[{cn:'我喝咖啡。', id:'Aku minum kopi.'}]},
+      {type:'table', title:'量词 — kata bantu bilangan (measure words)', bab:'HSK 1 · dasar',
+        note:'Setiap kata benda di Mandarin butuh 量词 saat dihitung: angka + 量词 + kata benda.',
+        headers:['量词','Dipakai untuk','Contoh'],
+        rows:[
+          ['个','paling umum, serbaguna','三个人 (3 orang)'],
+          ['本','buku, majalah','一本书 (1 buku)'],
+          ['张','benda datar/lembar: kertas, meja, tiket','两张票 (2 tiket)'],
+          ['杯','minuman dalam gelas/cangkir','一杯茶 (1 cangkir teh)'],
+          ['件','baju, barang, perkara','一件衣服 (1 baju)'],
+          ['只','hewan, satu dari sepasang','一只猫 (1 kucing)'],
+          ['条','benda panjang: jalan, ikan, celana','一条路 (1 jalan)'],
+          ['位','orang (sopan/hormat)','一位老师 (1 guru)']
+        ]},
+      {type:'card', bab:'HSK 1 · dasar', rumus:'kata tanya: 什么 / 哪儿 / 几 / 多少 / 怎么样 / 为什么 / 什么时候',
+        arti:'Menggantikan posisi objek/keterangan untuk bertanya.',
+        note:'几 dipakai untuk jumlah kecil yang diperkirakan sedikit (di bawah ~10). 多少 untuk jumlah berapa pun, dan tidak perlu 量词 di belakangnya.',
+        contoh:[
+          {cn:'你喜欢什么？', id:'Kamu suka apa?'},
+          {cn:'你去哪儿？', id:'Kamu pergi ke mana?'},
+          {cn:'你家有几个人？', id:'Keluargamu ada berapa orang?'},
+          {cn:'这个多少钱？', id:'Ini berapa harganya?'}
+        ]},
       {type:'card', bab:'BAB 7 · 10', rumus:'frasa dengan 的', arti:'的 mengubah sesuatu menjadi kata benda / menerangkan kata benda (=yang.../punya...).',
         note:'Jenisnya: kata benda+的+N (我的书), kata kerja+的+N (我买的书, atau 吃的=makanan), kata sifat+的+N (漂亮的衣服), kalimat lengkap+的+N (我昨天在商店买的书), atau 的 sendirian menggantikan benda yang sudah jelas (红的好看).',
         contoh:[{cn:'我的书。', id:'Bukuku.'},{cn:'我买的书。', id:'Buku yang aku beli.'},{cn:'漂亮的衣服。', id:'Baju yang cantik.'},{cn:'红的好看。', id:'Yang merah bagus.'}]},
@@ -654,6 +783,7 @@ const DATA = [
           ['吗','pertanyaan netral, tanpa dugaan','你是学生吗？ (kamu siswa?)'],
           ['吧','menebak / saran / ajakan, tidak memaksa','我们走吧。 (ayo kita pergi)'],
           ['呢','menegaskan sedang berlangsung, nada santai','我吃饭呢。 (aku lagi makan)'],
+          ['...呢？ (singkat)','tanya balik "bagaimana dengan...?"','我很好，你呢？ (aku baik, kamu gimana?)'],
           ['...是不是？','minta konfirmasi, sudah hampir yakin','今天很冷，是不是？ (hari ini dingin, kan?)'],
           ['...好吗？','minta persetujuan dengan sopan','我们一起去，好吗？ (kita pergi bareng, oke?)'],
           ['的话','menutup klausa pengandaian (opsional setelah 如果/要是)','要是你有空的话... (kalau kamu senggang...)']
@@ -685,12 +815,38 @@ const DATA = [
         contoh:[
           {cn:'桌子上是一本书。', id:'Di atas meja ada/berupa sebuah buku.'},
           {cn:'我们学校旁边是一个很大的公园。', id:'Di samping sekolah kami ada taman yang besar.'}
+        ]},
+      {type:'card', bab:'HSK 1-2 · tambahan', rumus:'A + 比 + B + (更/还) + adj', arti:'A lebih ... dibanding B (perbandingan tingkat).',
+        note:'更/还 opsional untuk menegaskan "lebih lagi". Bentuk negatif biasanya bukan 不比, tapi 没有 A + B + adj (A tidak se-...-B).',
+        contoh:[
+          {cn:'今天比昨天冷。', id:'Hari ini lebih dingin dari kemarin.'},
+          {cn:'他比我更高。', id:'Dia lebih tinggi lagi dariku.'},
+          {cn:'我没有他高。', id:'Aku tidak setinggi dia.'}
+        ]},
+      {type:'card', bab:'HSK 1 · dasar', rumus:'S + 去 / 来 + tempat + V(tujuan)',
+        arti:'Pergi/datang ke suatu tempat untuk melakukan sesuatu — tujuan diletakkan langsung setelah tempat, tanpa kata penghubung.',
+        contoh:[
+          {cn:'我去学校上课。', id:'Aku pergi ke sekolah untuk belajar.'},
+          {cn:'他来我家吃饭。', id:'Dia datang ke rumahku untuk makan.'}
         ]}
     ]
   }
 ];
 
 const colorNameMap = {seal:'火', gold:'土', jade:'木', metal:'金', water:'水'};
+
+const FORMULA = [
+  {label:'Klausa Pembuka', color:'seal', opt:true,  content:'如果 / 虽然 / 为了 / 当...的时候 + klausa'},
+  {label:'Subjek',         color:'gold', opt:false, content:'我 / 你 / 他 / kata benda'},
+  {label:'Waktu & Tempat', color:'jade', opt:true,  content:'kata waktu + 在 + tempat'},
+  {label:'把 + Objek',     color:'metal',opt:true,  content:'把 + O (majukan objek)'},
+  {label:'Kata Bantu & Cara', color:'jade', opt:true, content:'不/没, 要/应该/得/只好/会, 正在, 一边...一边, adj+地'},
+  {label:'Kata Kerja',     color:'metal',opt:false, content:'是 / 有 / adj / V biasa'},
+  {label:'Pelengkap',      color:'water',opt:true,  content:'了/过/得+adj/好·完·上·下·到/来·去/durasi/次数/极了'},
+  {label:'Objek',          color:'gold', opt:false, content:'O / 量词+benda / 的-phrase'},
+  {label:'Partikel Akhir', color:'jade', opt:true,  content:'了 / 吗 / 吧 / 呢 / 的话'}
+];
+const FORMULA_BRIGHT = {seal:'#E8956B', gold:'#F0C87A', jade:'#8FD6B0', metal:'#9FB4E8', water:'#7EC8D8'};
 
 function esc(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -755,6 +911,21 @@ function renderItem(it){
   return renderCard(it);
 }
 
+function renderFormula(){
+  var el = document.getElementById('formula-flow');
+  if(!el) return;
+  var html = '';
+  FORMULA.forEach(function(f, i){
+    html += '<div class="fchip" data-opt="'+(f.opt ? '1':'0')+'" style="--fc:'+FORMULA_BRIGHT[f.color]+'">';
+    if(f.opt) html += '<span class="ftag">opsional</span>';
+    html += '<div class="flabel">'+esc(f.label)+'</div>';
+    html += '<div class="fcontent">'+esc(f.content)+'</div>';
+    html += '</div>';
+    if(i < FORMULA.length - 1) html += '<div class="fplus" aria-hidden="true">+</div>';
+  });
+  el.innerHTML = html;
+}
+
 function buildPage(){
   var stationsEl = document.getElementById('stations');
   var tocEl = document.getElementById('toc');
@@ -808,6 +979,7 @@ function buildPage(){
 }
 
 buildPage();
+renderFormula();
 </script>
 </body>
 </html>
